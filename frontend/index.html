@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="callAPI()">Backup</button>
+    <script>
+        const callAPI = async () => {
+            console.log("Entered call");
+            
+            const postResponse = await fetch("http://localhost:3000",{
+                method : "POST",
+                headers : {
+                    "Content-Type" : "application/json"
+                },
+                body : {
+                    message : "Backup the database"
+                }
+            })
+            const res=await postResponse.json();
+            console.log(res);
+            
+        }
+        
+    </script>
+</body>
+</html>

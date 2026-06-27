@@ -8,8 +8,8 @@ const backupDB = (req, res) => {
       "sample",
       "--collection",
       "users",
-      "--out",
-      `./backups/Backup${Date.now()}`,
+      `--archive=./backups/backup-${Date.now()}.archive`,
+      "--gzip"
     ]);
     backup.stdout.on("data", (data) => {
       logger.info(data.toString());

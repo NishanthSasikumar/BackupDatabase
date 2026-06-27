@@ -9,12 +9,12 @@ const backupDB = (req, res) => {
       "--collection",
       "users",
       "--out",
-      "./backups",
+      `./backups/Backup${Date.now()}`,
     ]);
     backup.stdout.on("data", (data) => {
       logger.info(data.toString());
     });
-    backup.stderr.on("error", (error) => {
+    backup.stderr.on("data", (error) => {
       logger.error(error.toString());
     });
     backup.on("close", (code) => {

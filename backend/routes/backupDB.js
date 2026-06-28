@@ -1,7 +1,7 @@
 import { spawn } from "child_process";
 import { logger } from "../utils/logger.js";
 
-const backupDB = (req, res) => {
+const backupDB = () => {
   try {
     const backup = spawn("mongodump", [
       "--db",
@@ -14,13 +14,11 @@ const backupDB = (req, res) => {
     backup.stdout.on("data", (data) => {
       logger.info(data.toString());
     });
-    backup.stderr.on("data", (error) => {
-      logger.error(error.toString());
+    backup.stderr.on("data", (data) => {
+      logger.info(data.toString());
     });
     backup.on("close", (code) => {
-      if (code == 0)
-        return res.status(201).json({ message: "Backedup successfully" });
-      else return res.status(500).json({ message: "server error" });
+      logger.info("Child closed")
     });
   } catch (error) {
     logger.error(error);
